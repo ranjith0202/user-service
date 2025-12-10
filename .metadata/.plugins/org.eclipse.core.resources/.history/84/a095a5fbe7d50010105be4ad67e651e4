@@ -1,0 +1,5 @@
+package com.ranjith.user.service;
+
+public class UserService {
+
+}

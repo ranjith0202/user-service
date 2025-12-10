@@ -1,0 +1,5 @@
+package com.ranjith.user.dto;
+
+public class ResponseDto {
+
+}

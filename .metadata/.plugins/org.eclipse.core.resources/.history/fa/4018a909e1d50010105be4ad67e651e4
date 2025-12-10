@@ -1,0 +1,23 @@
+package com.ranjith.user.dto;
+
+import java.sql.Date;
+import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+public class BaseDto {
+	private Long id;
+	private String createdBy;
+	private String modifiedBy;
+	private LocalDateTime createdTime;
+	private LocalDateTime modifiedTime;
+	
+	
+}

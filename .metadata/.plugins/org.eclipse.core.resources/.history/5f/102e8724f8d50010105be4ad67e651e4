@@ -1,0 +1,19 @@
+spring.application.name=user-service
+
+server.port=8081
+
+#DB connection
+spring.datasource.url=jdbc:postgresql://localhost:5432/crud
+spring.datasource.username=postgres
+spring.datasource.password=Ranjith@02
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.default_schema=userdb
+spring.jpa.properties.hibernate.jdbc.batch_size=30
+spring.jpa.properties.hibernate.order_inserts=true
+
+
+

@@ -1,0 +1,43 @@
+package com.ranjith.user.config;
+
+import java.util.Arrays;
+
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+public class ApiLoggingAspect {
+    private static final Logger logger = LoggerFactory.getLogger(ApiLoggingAspect.class);
+    @Before("execution(* com.ranjith.user.controller..*(..))")
+    public void logBefore(JoinPoint joinPoint) {
+        logger.info("API hit: {}", joinPoint.getSignature());
+    }
+
+    @AfterReturning(pointcut = "execution(* com.ranjith.user.controller..*(..))", returning = "result")
+    public void logAfter(JoinPoint joinPoint, Object result) {
+        logger.info("API completed: {}, response={}", joinPoint.getSignature(), result);
+    }
+    
+    @Around("execution(* com.ranjith.user.controller..*(..))")
+    public Object logMethodAndTime(ProceedingJoinPoint pjp) throws Throwable {
+        // Access method info like JoinPoint
+    	logger.info("Method: " + pjp.getSignature());
+    	logger.info("Args: " + Arrays.toString(pjp.getArgs()));
+
+        // Proceed with execution
+        long start = System.currentTimeMillis();
+        Object result = pjp.proceed();
+        long end = System.currentTimeMillis();
+
+        logger.info("Execution time: " + (end - start) + "ms");
+        return result;
+    }
+}

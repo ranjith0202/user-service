@@ -1,0 +1,5 @@
+package com.ranjith.user.controller;
+
+public class UserController {
+
+}

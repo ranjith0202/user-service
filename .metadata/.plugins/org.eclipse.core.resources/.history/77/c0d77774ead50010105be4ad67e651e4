@@ -1,0 +1,40 @@
+package com.ranjith.user.service;
+
+import java.util.Optional;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ranjith.user.dto.UserDto;
+import com.ranjith.user.entity.UserEntity;
+import com.ranjith.user.repository.UserRepository;
+
+@Service
+public class UserService {
+	@Autowired
+	private UserRepository userRepository;
+	
+	@Autowired
+	private ModelMapper modelMapper;
+	
+	public  UserDto convertToDto(UserEntity userEntity) {
+		return modelMapper.map(userEntity,UserDto.class);
+	}
+	
+	public  UserEntity convertToEntity(UserDto userDto) {
+		return modelMapper.map(userDto,UserEntity.class);
+	}
+	
+	public UserDto saveUser(UserDto userDto) {
+		UserEntity userEntity = this.convertToEntity(userDto);
+		return convertToDto(userRepository.save(userEntity));
+	}
+	
+	public UserDto getUserById(Long id) {
+		UserEntity userEntity = userRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Record Not found"));
+		return convertToDto(userEntity);
+		
+	}
+}

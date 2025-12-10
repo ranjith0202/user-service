@@ -1,0 +1,63 @@
+package com.ranjith.user.service;
+
+import java.util.List;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ranjith.user.dto.UserDto;
+import com.ranjith.user.entity.UserEntity;
+import com.ranjith.user.repository.UserRepository;
+
+@Service
+public class UserService {
+	@Autowired
+	private UserRepository userRepository;
+	
+	@Autowired
+	private ModelMapper modelMapper;
+	
+	public  UserDto convertToDto(UserEntity userEntity) {
+		return modelMapper.map(userEntity,UserDto.class);
+	}
+	
+	public  UserEntity convertToEntity(UserDto userDto) {
+		return modelMapper.map(userDto,UserEntity.class);
+	}
+	
+	public UserDto saveUser(UserDto userDto) {
+		UserEntity userEntity = this.convertToEntity(userDto);
+		return convertToDto(userRepository.save(userEntity));
+	}
+	
+	public UserDto getUserById(Long id) {
+		UserEntity userEntity = userRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Record Not found"));
+		return convertToDto(userEntity);
+		
+	}
+	
+	public List<UserDto> getAllUsers(){
+		List<UserEntity> usersList = userRepository.findAll();
+		
+		return usersList.stream()
+				.map(this::convertToDto)
+				.toList();
+	}
+	
+	public UserDto updateUser(Long id,UserDto userDto) {
+		UserEntity userEntity = userRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Record Not found"));
+		userEntity = convertToEntity(userDto);
+		userEntity.setId(id);
+		return convertToDto(userRepository.save(userEntity));
+	}
+	
+	public String deleteUser(Long id) {
+		UserEntity userEntity = userRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Record Not found"));
+		userRepository.delete(userEntity);
+		return "User "+id + " deleted Successfuly";
+	}
+}

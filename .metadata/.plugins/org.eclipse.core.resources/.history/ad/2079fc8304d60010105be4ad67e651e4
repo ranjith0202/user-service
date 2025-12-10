@@ -1,0 +1,25 @@
+spring.application.name=user-service
+
+server.port=8081
+
+#DB connection
+spring.datasource.url=jdbc:postgresql://localhost:5432/crud
+spring.datasource.username=postgres
+spring.datasource.password=Ranjith@02
+
+
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=create
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.default_schema=userdb
+spring.jpa.properties.hibernate.jdbc.batch_size=30
+spring.jpa.properties.hibernate.order_inserts=true
+
+
+# HikariCP settings
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.idle-timeout=30000
+spring.datasource.hikari.connection-timeout=30000
+spring.datasource.hikari.max-lifetime=1800000

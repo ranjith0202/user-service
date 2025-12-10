@@ -1,0 +1,5 @@
+package com.ranjith.user.entity;
+
+public class UserRoles {
+
+}
